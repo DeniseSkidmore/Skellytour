@@ -31,6 +31,7 @@ import glob
 import psutil
 import GPUtil
 import math
+import platform
 
 from skellytour.nnunetv2_setup import nnunetv2_setup, nnunetv2_weights
 from skellytour.nnunetv2_predict import predict_case 
@@ -145,7 +146,8 @@ def main():
 
 
     ## Report system information and available resources
-    hostname=os.uname()[1]
+    hostname=platform.uname()[1]
+    
     logging.info("Hostname: "+str(hostname))
     systemram=round(psutil.virtual_memory().available/(1024**3))
     logging.info("System RAM: "+str(systemram)+" GB")
